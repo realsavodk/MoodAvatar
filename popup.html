@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<style>
+  body {
+    font-family: ui-monospace, "SF Mono", "Cascadia Code", monospace;
+    width: 240px; margin: 0; padding: 16px;
+    background: #f3eee6; color: #1a1726;
+  }
+  h1 { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin: 0 0 12px; }
+  label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: #6b6354; }
+  .row { display: flex; gap: 6px; margin: 6px 0 4px; }
+  #code { flex: 1; font: inherit; font-size: 12px; padding: 6px 8px; border: 1.5px solid #c9bfae; background: #fff; }
+  #save { font: inherit; font-size: 11px; font-weight: 600; padding: 6px 10px; border: 1.5px solid #1a1726; background: #1a1726; color: #f3eee6; cursor: pointer; }
+  #save:hover { background: #ff7a59; border-color: #ff7a59; }
+  #status { font-size: 10px; color: #6b6354; min-height: 13px; margin-bottom: 12px; }
+  .moods { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .moods button { font: inherit; font-size: 12px; padding: 10px; border: 1.5px solid #1a1726; background: #fff; cursor: pointer; text-align: left; }
+  .moods button:hover { background: #1a1726; color: #f3eee6; }
+  .moods button:disabled { opacity: .4; cursor: not-allowed; }
+</style>
+</head>
+<body>
+  <h1>Mood Avatar</h1>
+  <label for="code">Pairing code</label>
+  <div class="row">
+    <input id="code" placeholder="us-two" autocomplete="off" />
+    <button id="save">Save</button>
+  </div>
+  <div id="status"></div>
+
+  <label>Set their mood</label>
+  <div class="moods">
+    <button data-mood="happy"  disabled>&#9728; Happy</button>
+    <button data-mood="calm"   disabled>&#8776; Calm</button>
+    <button data-mood="sleepy" disabled>&#9790; Sleepy</button>
+    <button data-mood="love"   disabled>&#9829; Love</button>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="lib/supabase.umd.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>

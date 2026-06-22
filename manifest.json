@@ -1,0 +1,36 @@
+{
+  "manifest_version": 3,
+  "name": "Mood Avatar",
+  "version": "0.1.0",
+  "description": "A little avatar at the top of your browser that your partner can change to match their mood.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "mood-avatar@local.dev",
+      "strict_min_version": "115.0"
+    }
+  },
+  "permissions": ["storage"],
+  "host_permissions": ["https://*.supabase.co/*", "wss://*.supabase.co/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Mood Avatar",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["config.js", "lib/supabase.umd.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ]
+}
