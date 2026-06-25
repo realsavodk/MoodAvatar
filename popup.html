@@ -8,7 +8,10 @@
     width: 240px; margin: 0; padding: 16px;
     background: #f3eee6; color: #1a1726;
   }
-  h1 { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin: 0 0 12px; }
+  .header-row { display: flex; justify-content: space-between; align-items: center; margin: 0 0 12px; }
+  .header-row h1 { font-size: 12px; text-transform: uppercase; letter-spacing: 1px; margin: 0; }
+  #gear { background: none; border: none; font-size: 15px; cursor: pointer; padding: 2px 4px; color: #6b6354; line-height: 1; }
+  #gear:hover { color: #1a1726; }
   label { font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: #6b6354; }
   .row { display: flex; gap: 6px; margin: 6px 0 4px; }
   #code { flex: 1; font: inherit; font-size: 12px; padding: 6px 8px; border: 1.5px solid #c9bfae; background: #fff; }
@@ -19,10 +22,22 @@
   .moods button { font: inherit; font-size: 12px; padding: 10px; border: 1.5px solid #1a1726; background: #fff; cursor: pointer; text-align: left; }
   .moods button:hover { background: #1a1726; color: #f3eee6; }
   .moods button:disabled { opacity: .4; cursor: not-allowed; }
+
+  /* settings panel */
+  #settings { display: none; margin-top: 12px; border-top: 1px solid #c9bfae; padding-top: 12px; }
+  #toggle-hidden { width: 100%; font: inherit; font-size: 11px; font-weight: 600; padding: 8px; border: 1.5px solid #1a1726; background: #fff; cursor: pointer; margin: 6px 0 12px; }
+  #toggle-hidden:hover { background: #1a1726; color: #f3eee6; }
+  .presets { display: flex; gap: 5px; margin: 6px 0 0; }
+  .presets button { flex: 1; font: inherit; font-size: 14px; padding: 7px 0; border: 1.5px solid #c9bfae; background: #fff; cursor: pointer; }
+  .presets button:hover { border-color: #1a1726; background: #1a1726; color: #f3eee6; }
 </style>
 </head>
 <body>
-  <h1>Mood Avatar</h1>
+  <div class="header-row">
+    <h1>Mood Avatar</h1>
+    <button id="gear" title="Settings">⚙</button>
+  </div>
+
   <label for="code">Pairing code</label>
   <div class="row">
     <input id="code" placeholder="us-two" autocomplete="off" />
@@ -32,10 +47,23 @@
 
   <label>Set their mood</label>
   <div class="moods">
-    <button data-mood="happy"  disabled>&#9728; Happy</button>
-    <button data-mood="calm"   disabled>&#8776; Calm</button>
+    <button data-mood="calling" disabled>&#9742; Calling</button>
+    <button data-mood="texting" disabled>&#9997; Texting</button>
     <button data-mood="sleepy" disabled>&#9790; Sleepy</button>
     <button data-mood="love"   disabled>&#9829; Love</button>
+  </div>
+
+  <div id="settings">
+    <label>Avatar</label>
+    <button id="toggle-hidden">Hide avatar</button>
+    <label>Jump to</label>
+    <div class="presets">
+      <button data-preset="top-left"     title="Top left">↖</button>
+      <button data-preset="top-center"   title="Top center">↑</button>
+      <button data-preset="top-right"    title="Top right">↗</button>
+      <button data-preset="bottom-left"  title="Bottom left">↙</button>
+      <button data-preset="bottom-right" title="Bottom right">↘</button>
+    </div>
   </div>
 
   <script src="config.js"></script>
